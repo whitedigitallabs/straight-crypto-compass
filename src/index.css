@@ -1,0 +1,1158 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Palette: warm parchment reading room.
+  --bg #F3EDE2 · --surface #E8E0D4 · --pine #1F4D3A · --moss #3F6B4F
+  --gold #C2A15A (accent only) · --ink #1A1C19 · --bark #5C584F · --night #10261C
+*/
+@layer base {
+  :root {
+    /* Named palette */
+    --bg: 39 41% 92%;
+    --surface: 36 30% 87%;
+    --pine: 155 43% 21%;
+    --moss: 142 26% 33%;
+    --gold: 41 46% 56%;
+    --gold-light: 41 68% 78%;
+    --ink: 100 6% 10%;
+    --bark: 42 8% 34%;
+    --night: 153 41% 11%;
+
+    /* Semantic tokens */
+    --background: 39 41% 92%;
+    --foreground: 100 6% 10%;
+    --card: 40 44% 96%;
+    --card-foreground: 100 6% 10%;
+    --popover: 40 44% 96%;
+    --popover-foreground: 100 6% 10%;
+    --primary: 155 43% 21%;
+    --primary-foreground: 40 45% 94%;
+    --secondary: 36 30% 87%;
+    --secondary-foreground: 155 43% 21%;
+    --muted: 38 26% 90%;
+    --muted-foreground: 42 8% 34%;
+    --accent: 142 24% 88%;
+    --accent-foreground: 155 43% 21%;
+    --destructive: 8 60% 38%;
+    --destructive-foreground: 40 45% 96%;
+    --warning: 38 62% 30%;
+    --warning-foreground: 40 45% 96%;
+    --border: 38 20% 80%;
+    --input: 38 20% 76%;
+    --ring: 142 26% 33%;
+    --radius: 1.25rem;
+    --chart-1: 155 43% 21%;
+    --chart-2: 142 26% 33%;
+    --chart-3: 41 46% 56%;
+    --chart-4: 42 8% 34%;
+    --chart-5: 153 41% 11%;
+    --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 39 41% 92%;
+    --sidebar-foreground: 100 6% 10%;
+    --sidebar-primary: 155 43% 21%;
+    --sidebar-primary-foreground: 40 45% 94%;
+    --sidebar-accent: 142 24% 88%;
+    --sidebar-accent-foreground: 155 43% 21%;
+    --sidebar-border: 38 20% 80%;
+    --sidebar-ring: 142 26% 33%;
+  }
+
+  .dark {
+    --bg: 153 30% 9%;
+    --surface: 155 20% 16%;
+    --pine: 142 34% 62%;
+    --moss: 142 24% 48%;
+    --gold: 41 52% 62%;
+    --gold-light: 41 68% 78%;
+    --ink: 40 30% 94%;
+    --bark: 40 12% 68%;
+    --night: 153 34% 7%;
+
+    --background: 153 30% 9%;
+    --foreground: 40 30% 94%;
+    --card: 155 22% 12%;
+    --card-foreground: 40 30% 94%;
+    --popover: 155 22% 12%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 142 34% 62%;
+    --primary-foreground: 153 41% 11%;
+    --secondary: 155 20% 18%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 155 18% 16%;
+    --muted-foreground: 40 12% 70%;
+    --accent: 155 20% 20%;
+    --accent-foreground: 40 30% 94%;
+    --destructive: 8 55% 50%;
+    --destructive-foreground: 40 45% 96%;
+    --warning: 41 52% 62%;
+    --warning-foreground: 153 41% 11%;
+    --border: 155 16% 22%;
+    --input: 155 16% 24%;
+    --ring: 142 34% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    background-color: hsl(var(--bg));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 1.0625rem;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    color: hsl(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal-shown {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes embark-stride {
+  0% {
+    transform: translate(-44px, 26px) scale(0.86);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-16px, 8px) scale(0.94);
+  }
+  60% {
+    transform: translate(4px, -6px) scale(1);
+  }
+  80% {
+    transform: translate(22px, -18px) scale(1.04);
+  }
+  100% {
+    transform: translate(38px, -30px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes embark-print {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translateY(-6px) scale(0.9);
+  }
+}
+
+@keyframes embark-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.embark-stride {
+  animation: embark-stride 900ms cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+
+.embark-print {
+  animation: embark-print 700ms ease-out both;
+}
+
+.embark-fade {
+  animation: embark-fade 500ms ease-out 180ms both;
+}
+
+/* Growing illustration. One entrance perms; nothing loops beside reading text. */
+.scene-grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cc-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cc-grow {
+  from {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Coin logos falling once when the cryptocurrencies page opens */
+.logo-rain-piece {
+  animation: cc-logo-fall var(--fall-duration, 3s) ease-in var(--fall-delay, 0s) both;
+}
+
+@keyframes cc-logo-fall {
+  0% {
+    transform: translate3d(0, -18vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--fall-drift, 0px), 106vh, 0) rotate(var(--fall-spin, 0deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-rain {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scene-grow {
+    animation: none;
+  }
+
+  .reveal-hidden,
+  .reveal-shown {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Headings read in ink everywhere; pine is kept for buttons and links. */
+h1.text-foreground,
+h2.text-foreground,
+h3.text-foreground,
+h4.text-foreground {
+  color: hsl(var(--ink));
+}
+
+/* The homepage's opening world: a shower of crypto marks strikes dark earth, the
+   world jolts with each hit, a grove grows out of the craters, then the name
+   arrives. One pass, ~4.5s, never a loop. */
+.intro3-camera {
+  transform-box: view-box;
+  transform-origin: 50% 62%;
+  animation: intro3-pullback 1600ms cubic-bezier(0.33, 0, 0.2, 1) 900ms both;
+}
+
+/* The world jolts with the impacts, then settles. */
+.intro3-quake {
+  animation: intro3-quake 1300ms linear both;
+}
+
+.intro3-meteor {
+  animation:
+    intro3-fall 400ms cubic-bezier(0.45, 0, 0.9, 0.55) var(--d, 0ms) both,
+    intro3-vanish 70ms linear calc(var(--d, 0ms) + 370ms) forwards;
+}
+
+.intro3-crater {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: intro3-crater 420ms ease-out var(--d, 0ms) both;
+}
+
+.intro3-ring {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: intro3-ring 1000ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+
+.intro3-ring-late {
+  animation-delay: calc(var(--d, 0ms) + 170ms);
+}
+
+.intro3-flash {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: intro3-flash 420ms ease-out var(--d, 0ms) both;
+}
+
+.intro3-cracks {
+  animation: intro3-cracks 1400ms ease-out var(--d, 0ms) both;
+}
+
+.intro3-soil {
+  animation: intro3-soil 800ms ease-out 700ms both;
+}
+
+/* Growth: the stem draws upward out of the crater, then the leaves unfurl from
+   its base and the gold bud opens last. */
+.intro3-stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro3-stem 420ms cubic-bezier(0.33, 0, 0.25, 1) var(--d, 0ms) both;
+}
+
+.intro3-leaf {
+  transform-box: fill-box;
+  animation: intro3-leaf 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+
+.intro3-bud {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: intro3-bud 320ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) both;
+}
+
+.intro3-spark {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: intro3-spark 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+
+.intro3-glint {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: intro3-glint 1000ms ease-out var(--d, 0ms) both;
+}
+
+.intro3-word {
+  opacity: 0;
+  animation: intro3-word 440ms cubic-bezier(0.22, 1, 0.36, 1) 1950ms both;
+}
+
+.intro3-vignette {
+  opacity: 0;
+  animation: intro3-vignette 900ms ease-out 2050ms both;
+}
+
+/* A soft pool of dark behind the opening's words, so the grove below never reads
+   through the slogan, the actions or the promises. */
+.ow-scrim {
+  background: radial-gradient(
+    ellipse 70% 38% at 50% 40%,
+    rgba(4, 12, 8, 0.8) 0%,
+    rgba(4, 12, 8, 0.46) 55%,
+    rgba(4, 12, 8, 0) 82%
+  );
+}
+
+/* The opening's scroll cue: a small breath downward, never a bounce. */
+.scroll-cue {
+  animation: scroll-cue 2200ms ease-in-out 1200ms infinite;
+}
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    animation: none;
+  }
+}
+
+/* The opening's scroll beats. On phones, and for anyone who prefers reduced
+   motion, the same three steps simply arrive one after another. */
+.ow-beat {
+  opacity: 0;
+  animation: intro3-word 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No pinning: the opening settles into one still, complete frame. */
+  .ow-track {
+    height: auto !important;
+  }
+
+  .ow-pin {
+    position: relative !important;
+    height: auto !important;
+    min-height: calc(100svh - 5.5rem);
+  }
+
+  .ow-beats {
+    display: none !important;
+  }
+
+  .ow-stack {
+    display: flex !important;
+  }
+
+  .ow-beat {
+    animation: none;
+    opacity: 1;
+  }
+
+  /* The scroll cue is driven by scroll progress when the opening is pinned; with
+     no pinning there is no progress to fade it, so it simply stays. */
+  .ow-cue {
+    opacity: 1 !important;
+  }
+}
+
+/* The opening's actions arrive just after the name, and stay. */
+.intro4-ctas {
+  opacity: 0;
+  animation: intro3-word 440ms cubic-bezier(0.22, 1, 0.36, 1) 2400ms both;
+}
+
+@keyframes intro3-pullback {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes intro3-fall {
+  from {
+    transform: translateY(-1500px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro3-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro3-crater {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Jolts line up with the impacts (~0.4s to ~1.2s), then settle. */
+@keyframes intro3-quake {
+  0%,
+  30% {
+    transform: translate(0, 0);
+  }
+  32% {
+    transform: translate(-9px, 6px);
+  }
+  35% {
+    transform: translate(8px, -7px);
+  }
+  39% {
+    transform: translate(-7px, -5px);
+  }
+  44% {
+    transform: translate(7px, 6px);
+  }
+  48% {
+    transform: translate(-6px, 4px);
+  }
+  52% {
+    transform: translate(6px, -4px);
+  }
+  57% {
+    transform: translate(-5px, -3px);
+  }
+  61% {
+    transform: translate(4px, 3px);
+  }
+  66% {
+    transform: translate(-4px, 2px);
+  }
+  71% {
+    transform: translate(3px, -2px);
+  }
+  77% {
+    transform: translate(-2px, 2px);
+  }
+  83% {
+    transform: translate(2px, -1px);
+  }
+  90% {
+    transform: translate(-1px, 1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes intro3-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.1);
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.1);
+  }
+}
+
+@keyframes intro3-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes intro3-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(0.3);
+  }
+}
+
+@keyframes intro3-cracks {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro3-soil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro3-stem {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro3-leaf {
+  from {
+    opacity: 0;
+    transform: scale(0.12) rotate(var(--rot, 0deg));
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro3-bud {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro3-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes intro3-word {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro3-vignette {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The opening sky: distant coin marks that sit dim and, one or two at a time,
+   catch the light on their own long cycles. */
+.starfield-gleam {
+  animation: starfield-gleam var(--tw-dur, 26s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+@keyframes starfield-gleam {
+  0%,
+  88%,
+  100% {
+    opacity: var(--tw-dim, 0.3);
+  }
+  94% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield-gleam {
+    animation: none;
+    opacity: 0.3;
+  }
+}
+
+/* Now and then a coin lets go of the sky and drifts down behind the grove: a
+   short fall, then a long quiet. Ambience only, never the thing you watch. */
+.sky-meteor {
+  opacity: 0;
+  animation: sky-meteor-fall var(--mdur, 26s) linear var(--mdelay, 0s) infinite;
+}
+
+@keyframes sky-meteor-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  1% {
+    opacity: 0.85;
+  }
+  7.5% {
+    opacity: 0.85;
+  }
+  9.5% {
+    opacity: 0;
+    transform: translate(var(--mx, 0px), var(--my, 320px));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--mx, 0px), var(--my, 320px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-meteor {
+    display: none;
+  }
+}
+
+/* Reduced motion: one still end card — grove, name and meaning — then the site. */
+@media (prefers-reduced-motion: reduce) {
+  .intro3-camera,
+  .intro3-quake,
+  .intro3-crater,
+  .intro3-soil,
+  .intro3-stem,
+  .intro3-leaf,
+  .intro3-bud,
+  .intro3-word,
+  .intro4-ctas,
+  .intro3-vignette {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .intro3-stem {
+    stroke-dashoffset: 0;
+  }
+
+  .intro3-meteor,
+  .intro3-ring,
+  .intro3-flash,
+  .intro3-spark,
+  .intro3-cracks {
+    display: none;
+  }
+}
+/* The exchanges gateway: the page names itself first, then offers its two ways.
+   Everything after the title arrives in turn, once the title has settled. */
+.gw-rise {
+  opacity: 0;
+  animation: gw-rise 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+
+@keyframes gw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A slow, barely-there drift in the night behind the title. */
+.gw-drift {
+  animation: gw-drift var(--gd, 26s) ease-in-out var(--gdelay, 0s) infinite alternate;
+}
+
+@keyframes gw-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--gx, 24px), var(--gy, -18px), 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-rise {
+    animation: none;
+    opacity: 1;
+  }
+
+  .gw-drift {
+    animation: none;
+  }
+}
+
+/* A slow sheen across a still title: the glyphs keep their parchment tone and one
+   soft band of light crosses them every few seconds, then rests. Only for the
+   short titles that carry the brand — never paragraphs or body copy. */
+.shimmer-text {
+  background-image: linear-gradient(
+    100deg,
+    #f3ede2 0%,
+    #f3ede2 44%,
+    #f7e6bf 48%,
+    #fff8e8 50%,
+    #f7e6bf 52%,
+    #f3ede2 56%,
+    #f3ede2 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 5.2s cubic-bezier(0.45, 0, 0.55, 1) 900ms infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  55% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Phones: the same light, slower and a shade softer. */
+@media (max-width: 639px) {
+  .shimmer-text {
+    background-image: linear-gradient(
+      100deg,
+      #f3ede2 0%,
+      #f3ede2 45%,
+      #f6e7c6 48%,
+      #fdf6e6 50%,
+      #f6e7c6 52%,
+      #f3ede2 55%,
+      #f3ede2 100%
+    );
+    animation-duration: 7s;
+  }
+}
+
+/* The gateway's choice labels take the same light, fainter and slower still. */
+.shimmer-soft {
+  background-image: linear-gradient(
+    100deg,
+    #f3ede2 0%,
+    #f3ede2 43%,
+    #f8eacd 48%,
+    #fdf6e6 50%,
+    #f8eacd 52%,
+    #f3ede2 57%,
+    #f3ede2 100%
+  );
+  animation-duration: 6.8s;
+  animation-delay: 1500ms;
+}
+
+/* Reduced motion: the title simply stays as it is, no sweep at all. */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-text {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+}
+
+/* The Sapling's quiet reaction when a lesson is marked complete: one soft bob. */
+@keyframes sapling-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-5px) scale(1.06);
+  }
+  62% {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.sapling-hop {
+  animation: sapling-hop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* One soft settle as the Sapling reaches a new step — never a loop. */
+.sapling-settle {
+  animation: sapling-settle 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sapling-settle {
+  0% {
+    transform: translateY(-4px) scale(0.97);
+    opacity: 0.7;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Tips arrive with a short, soft rise. */
+.tip-in {
+  animation: tip-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sapling-hop,
+  .sapling-settle,
+  .tip-in {
+    animation: none;
+  }
+}
+
+/* Soft gold ring, only at the moment the sapling reaches a new stage. */
+.growth-glint {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: growth-glint 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes growth-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  25% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-glint {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* The grove answers the pointer. A stem leans from the soil it grew in, its
+   leaves carry a little more of the same motion, and both ease back to rest —
+   a breeze passing, never a cartoon wobble. The pivot sits at the foot of the
+   stem: 42% across the tree's own box, on its bottom edge. */
+.sapling-sway {
+  transform-box: fill-box;
+  transform-origin: 42% 100%;
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 950ms cubic-bezier(0.33, 1, 0.68, 1) var(--sway-delay, 0ms);
+}
+
+.sapling-leaf {
+  transform-box: fill-box;
+  transform: rotate(var(--flutter, 0deg));
+  transition: transform 850ms cubic-bezier(0.33, 1, 0.68, 1) var(--sway-delay, 0ms);
+}
+
+/* Only the field's own band, and each star's own small reach of sky, take the
+   pointer — the words and the buttons above them stay untouched. */
+.grove-hit,
+.star-hit {
+  pointer-events: all;
+}
+
+/* A star met by the pointer warms, then a short ring of its coin's tint opens
+   and fades. Everything here is CSS, so a hover never re-renders the sky. */
+.star-visual {
+  filter: brightness(1);
+  transition: filter 260ms ease-out;
+}
+
+.star-node:hover .star-visual {
+  filter: brightness(2.3) saturate(1.2);
+}
+
+.star-pulse {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+
+.star-node:hover .star-pulse {
+  animation: star-pulse 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes star-pulse {
+  from {
+    opacity: 0.75;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* Reduced motion: the field stands still and nothing in the sky answers a hover. */
+@media (prefers-reduced-motion: reduce) {
+  .sapling-sway,
+  .sapling-leaf {
+    transform: none;
+    transition: none;
+  }
+
+  .grove-hit,
+  .star-hit {
+    pointer-events: none;
+  }
+
+  .star-node:hover .star-visual {
+    filter: none;
+  }
+
+  .star-node:hover .star-pulse {
+    animation: none;
+  }
+}
+
+/* ---- Crypto Sapling University ---- */
+
+/* The campus answers the pointer: a stem leans out of the soil it grows in and its
+   leaves carry a little more of the same motion, then everything eases back. A
+   pond or a standing stone keeps still; only what grows moves. */
+.campus-node {
+  cursor: pointer;
+}
+
+.campus-node .campus-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 900ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.campus-node .campus-leaf {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--flutter, 0deg));
+  transition: transform 820ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.campus-node:hover .campus-sway,
+.campus-node:focus-visible .campus-sway,
+.campus-node[data-active="true"] .campus-sway {
+  --lean: 2.6deg;
+}
+
+.campus-node:hover .campus-leaf,
+.campus-node:focus-visible .campus-leaf,
+.campus-node[data-active="true"] .campus-leaf {
+  --flutter: 4deg;
+}
+
+.campus-node:focus-visible {
+  outline: none;
+}
+
+.campus-hit {
+  pointer-events: all;
+}
+
+.campus-label {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  fill: #f3ede2;
+  opacity: 0.68;
+  transition: opacity 240ms ease-out, fill 240ms ease-out;
+}
+
+.campus-node:hover .campus-label,
+.campus-node:focus-visible .campus-label,
+.campus-node[data-active="true"] .campus-label {
+  opacity: 1;
+  fill: #f7e6bf;
+}
+
+/* Fireflies over the lawn: a slow drift and a soft pulse, never a swarm. */
+.campus-firefly {
+  animation: campus-firefly var(--fd, 18s) ease-in-out var(--fdelay, 0s) infinite alternate;
+}
+
+@keyframes campus-firefly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.12;
+  }
+  55% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--fx, 16px), var(--fy, -22px));
+    opacity: 0.18;
+  }
+}
+
+/* The grass and the reeds take one slow breeze. */
+.campus-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: campus-blade var(--bd, 7s) ease-in-out var(--bdelay, 0s) infinite alternate;
+}
+
+@keyframes campus-blade {
+  from {
+    transform: rotate(-1.8deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+/* Reduced motion: the campus arrives settled — no lean, no flutter, no drift. */
+@media (prefers-reduced-motion: reduce) {
+  .campus-node .campus-sway,
+  .campus-node .campus-leaf {
+    transform: none;
+    transition: none;
+  }
+
+  .campus-firefly {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .campus-blade {
+    animation: none;
+  }
+}
