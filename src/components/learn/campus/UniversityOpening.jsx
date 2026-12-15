@@ -13,6 +13,13 @@ import useLessonProgress from "@/lib/useLessonProgress";
 export default function UniversityOpening() {
   const { completed, ready } = useLessonProgress();
   const done = completed.filter((slug) => LESSONS.some((lesson) => lesson.slug === slug)).length;
+  const next = LESSONS.find((lesson) => !completed.includes(lesson.slug)) ?? LESSONS[0];
+  const ctaLabel =
+    ready && done > 0 && done < LESSONS.length
+      ? `Continue lesson ${next.number} — ${next.minutes} min`
+      : ready && done >= LESSONS.length
+        ? "Revisit the path"
+        : CTA_PRIMARY;
 
   return (
     <section aria-labelledby="university-title" className="relative isolate overflow-hidden bg-night">
@@ -57,17 +64,24 @@ export default function UniversityOpening() {
             size="lg"
             className="h-12 rounded-full bg-gold px-7 text-base font-semibold text-night hover:bg-gold-light"
           >
-            <Link to="/learn/$lessonId" params={{ lessonId: LESSONS[0].slug }}>
-              {CTA_PRIMARY}
-              <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-            </Link>
+            {done >= LESSONS.length ? (
+              <Link to="/learn/lessons">
+                {ctaLabel}
+                <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Link>
+            ) : (
+              <Link to="/learn/$lessonId" params={{ lessonId: next.slug }}>
+                {ctaLabel}
+                <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </Button>
 
           <a
-            href="#path"
+            href="#daily-path"
             className="text-sm font-medium text-parchment/75 underline decoration-parchment/25 underline-offset-4 transition-colors hover:text-parchment"
           >
-            See the six-lesson path
+            Today&apos;s path
           </a>
         </div>
       </div>

@@ -1053,6 +1053,22 @@ h4.text-foreground {
   cursor: pointer;
 }
 
+.campus-glow {
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: campus-glow 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes campus-glow {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
 .campus-node .campus-sway {
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -1145,6 +1161,11 @@ h4.text-foreground {
   .campus-node .campus-leaf {
     transform: none;
     transition: none;
+  }
+
+  .campus-glow {
+    animation: none;
+    opacity: 0.7;
   }
 
   .campus-firefly {

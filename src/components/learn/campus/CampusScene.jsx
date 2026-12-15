@@ -1,4 +1,4 @@
-import { CAMPUS, CAMPUS_STAGE } from "@/components/learn/campus/campusMap";
+import { CAMPUS, CAMPUS_STAGE, isCampusRecommended } from "@/components/learn/campus/campusMap";
 import { LANDMARK_ART } from "@/components/learn/campus/LandmarkArt";
 import { hash } from "@/components/site/intro/skyHash";
 
@@ -28,7 +28,7 @@ const FIREFLIES = Array.from({ length: 14 }, (_, i) => ({
 // One landmark: its art, a generous target around it, and its name on the ground.
 // Hovering leans the stem and flutters the leaves (all in the stylesheet, so a
 // hover never re-renders); clicking or pressing Enter opens it in the card below.
-function Landmark({ place, active, onSelect }) {
+function Landmark({ place, active, recommended, onSelect }) {
   const Art = LANDMARK_ART[place.kind];
 
   const choose = () => onSelect(place.id);
@@ -43,10 +43,11 @@ function Landmark({ place, active, onSelect }) {
     <g
       className="campus-node"
       data-active={active ? "true" : undefined}
+      data-recommended={recommended ? "true" : undefined}
       role="button"
       tabIndex={0}
       aria-pressed={active}
-      aria-label={`${place.title}. ${place.promise}`}
+      aria-label={`${place.title}. ${place.promise}${recommended ? " Recommended for you now." : ""}`}
       transform={`translate(${place.x} ${place.y}) scale(${place.s})`}
       onClick={choose}
       onKeyDown={onKeyDown}
@@ -64,7 +65,10 @@ function Landmark({ place, active, onSelect }) {
         </g>
       )}
 
-      {place.primary && (
+      {recommended && (
+        <circle className="campus-glow" cx="0" cy="-58" r="54" fill="#C2A15A" fillOpacity="0.12" />
+      )}
+      {(place.primary || recommended) && (
         <rect x="-90" y="14" width="180" height="40" rx="20" fill="#C2A15A" fillOpacity="0.16" stroke="#C2A15A" strokeWidth="1.1" />
       )}
       <text className="campus-label" textAnchor="middle" y={place.labelY ?? 42}>
@@ -77,7 +81,7 @@ function Landmark({ place, active, onSelect }) {
 // The campus garden, in the same flat night language as the opening world: the
 // night sky above, a soft moon, the lawn and the winding walk, then ten places to
 // visit. Far landmarks are drawn first so the near ones sit in front of them.
-export default function CampusScene({ activeId, onSelect }) {
+export default function CampusScene({ activeId, onSelect, doneCount = 0 }) {
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
@@ -135,7 +139,13 @@ export default function CampusScene({ activeId, onSelect }) {
       </g>
 
       {CAMPUS.map((place) => (
-        <Landmark key={place.id} place={place} active={activeId === place.id} onSelect={onSelect} />
+        <Landmark
+          key={place.id}
+          place={place}
+          active={activeId === place.id}
+          recommended={isCampusRecommended(place, doneCount)}
+          onSelect={onSelect}
+        />
       ))}
 
       <g aria-hidden="true">
