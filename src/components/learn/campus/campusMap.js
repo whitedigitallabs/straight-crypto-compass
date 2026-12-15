@@ -21,6 +21,7 @@ export const CAMPUS = [
     promise: "Crypto that tries to hold perfectly still, and why it usually does.",
     to: "/learn/stablecoins",
     cta: "Open stablecoins",
+    recommendAfter: 3,
   },
   {
     id: "trellis",
@@ -34,6 +35,7 @@ export const CAMPUS = [
     promise: "Lending and pools without a bank — and the risks that come with that.",
     to: "/learn/defi",
     cta: "Open DeFi",
+    recommendAfter: 4,
   },
   {
     id: "ledger",
@@ -48,6 +50,7 @@ export const CAMPUS = [
     promise: "What HMRC expects you to keep a record of, and from when.",
     to: "/learn/uk-tax",
     cta: "Open UK tax",
+    recommendAfter: 5,
   },
   {
     id: "observatory",
@@ -62,6 +65,7 @@ export const CAMPUS = [
     promise: "Seven modules on the engineering underneath, for when you want it.",
     to: "/learn/advanced",
     cta: "Open advanced learning",
+    recommendAfter: 6,
   },
   {
     id: "starter",
@@ -75,6 +79,7 @@ export const CAMPUS = [
     promise: "The beginner path, in order — five minutes each, no account needed.",
     to: "/learn/lessons",
     cta: "Open the path",
+    recommendAfter: 0,
   },
   {
     id: "fern",
@@ -87,6 +92,7 @@ export const CAMPUS = [
     promise: "The safety tour, starting with the twelve words nobody should ever see.",
     to: "/safety",
     cta: "Open the safety tour",
+    recommendAfter: 1,
   },
   {
     id: "plot",
@@ -100,6 +106,7 @@ export const CAMPUS = [
     promise: "Rebuild a pretend phrase from a scrambled backup. Nothing leaves your browser.",
     to: "/learn/seed-phrase",
     cta: "Open the practice drill",
+    recommendAfter: 1,
   },
   {
     id: "oak",
@@ -112,6 +119,7 @@ export const CAMPUS = [
     promise: "The first crypto, the paper that started it, and why it came first.",
     to: "/learn/bitcoin",
     cta: "Open Bitcoin",
+    recommendAfter: 2,
   },
   {
     id: "key",
@@ -124,6 +132,7 @@ export const CAMPUS = [
     promise: "Self-custody explained without the panic, and cold wallets in plain words.",
     to: "/learn/keys",
     cta: "Open self-custody",
+    recommendAfter: 2,
   },
   {
     id: "signpost",
@@ -137,7 +146,15 @@ export const CAMPUS = [
     promise: "Market cap, who holds it, and how to look at a coin without a chart.",
     to: "/learn/choosing-cryptos",
     cta: "Open choosing cryptos",
+    recommendAfter: 3,
   },
 ];
 
 export const DEFAULT_PLACE = CAMPUS.find((place) => place.primary) ?? CAMPUS[0];
+
+// Soft guidance only — every place stays open. The garden recommends, it never locks.
+export function isCampusRecommended(place, doneCount = 0) {
+  const need = place.recommendAfter ?? 0;
+  if (place.primary) return doneCount === 0;
+  return doneCount >= need;
+}
